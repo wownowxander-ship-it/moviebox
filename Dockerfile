@@ -14,4 +14,4 @@ RUN npm ci && npm run build
 # Final image
 FROM app
 COPY --from=assets /app/public/build public/build
-CMD php artisan migrate --force && php artisan storage:link --force && php artisan config:cache && exec frankenphp php-server --root public/ --listen :${PORT:-10000}
+CMD php artisan migrate --force && php artisan storage:link --force && php artisan config:cache && PHP_CLI_SERVER_WORKERS=4 exec php artisan serve --host=0.0.0.0 --port=${PORT:-10000}
